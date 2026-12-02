@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: pawprint-club-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install --no-cache-dir -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: pawprints
+      - key: ALLOWED_ORIGINS
+        value: https://your-site.vercel.app
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_SECRET_KEY
+        generateValue: true
+      - key: MAX_UPLOAD_MB
+        value: "6"
+      - key: RATE_LIMIT_PER_HOUR
+        value: "15"
+      - key: MAX_IMAGE_WIDTH
+        value: "1200"
+      - key: WEBP_QUALITY
+        value: "85"
+      - key: IMAGE_COLOR_MODE
+        value: 2bit
